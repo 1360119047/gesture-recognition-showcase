@@ -1,0 +1,49 @@
+gesture-recognition/
+    directory_structure.txt
+    print trees copy.py
+    read.md
+    docs/
+        6-Gestures.png
+        audio_data_folder.png
+        finial_4in1data.png
+        GUI.png
+        IMU.png
+        imu_data_folder.png
+        IMU_data_showcase.png
+        Magnetometer.png
+        MIC.png
+        MIC_data_showcase.png
+        Prototype.png
+        Prototype_showcase.png
+        scatter_plot.png
+        teensy.jpg
+        Teensy_debug.png
+        Teensy_download.png
+        Timestamp.png
+        video_data_folder.png
+    legacy/
+        data_directory_structure.txt
+        teensy_directory_structure.txt
+    sample_data/
+        T0_set1_imu.cvs
+        test_dataset.csv
+    src/
+        feature _extration/
+        preprocessing/
+            audio2csv.py
+            audio2small.py
+            audio_csv_2_small_sav.py
+            audio_csv_down_scale.py
+            combine_IMU_csv.py
+            get_data.py
+            IMU_csv_into_set.py
+        teensy/
+            ui.py
+            uifd.py
+        teensy_file_download/
+            filedump.py
+            get_data.py
+            raw_imu2csv.py
+        training/
+            train copy.py
+    teensy/

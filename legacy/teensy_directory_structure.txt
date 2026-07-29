@@ -1,0 +1,62 @@
+Wristband/
+    .gitignore
+    directory_structure.txt
+    print trees copy.py
+    circuits/
+        BOM_PCB_tinymic_2023-10-05.csv
+        BOM_PCB_tinymic_2_2023-10-05.csv
+        Gerber_PCB_tinymic_2023-10-05.zip
+        Gerber_PCB_tinymic_2_2023-10-05.zip
+        PickAndPlace_PCB_tinymic_2023-10-05.csv
+        PickAndPlace_PCB_tinymic_2_2023-10-05.csv
+    data/
+        t1_IMU.RAW
+        t2_IMU.RAW
+        trial_0_IMU.bin
+        trial_1_IMU.bin
+        trial_28_MIC.bin
+        trial_29_MIC.bin
+        trial_30_MIC.bin
+    host/
+        data.csv
+        dump.bin
+        filedump.py
+        get_data.py
+        MIC.RAW
+        output.txt
+        parse.py
+        test copy.py
+        test path.py
+        test.py
+        ui.py
+        uifd.py
+        unpack.py
+        __pycache__/
+            filedump.cpython-311.pyc
+            uifd.cpython-311.pyc
+    mcu/
+        mcu copy.ino
+        mcu.ino
+    teensy/
+        pyvenv.cfg
+        Include/
+        Lib/
+        Scripts/
+            activate
+            activate.bat
+            Activate.ps1
+            deactivate.bat
+            f2py.exe
+            fonttools.exe
+            pip.exe
+            pip3.12.exe
+            pip3.exe
+            pyftmerge.exe
+            pyftsubset.exe
+            python.exe
+            pythonw.exe
+            ttx.exe
+        share/
+            man/
+                man1/
+                    ttx.1
