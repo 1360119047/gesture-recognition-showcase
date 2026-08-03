@@ -148,21 +148,6 @@ The original end-to-end training script lived at:
 | MIC data | <img src="docs/MIC_data_showcase.png" alt="MIC data" width="400"/> |
 | Timestamp segmentation | <img src="docs/Timestamp.png" alt="Timestamp segmentation" width="400"/> |
 
-## Getting Started
-
-```bash
-# Install dependencies (no requirements.txt in repo — install manually)
-pip install numpy pandas matplotlib scipy librosa moviepy scikit-learn joblib pyserial tqdm
-
-# Download files from Teensy
-python src/teensy/ui.py
-
-# Extract RAW data to CSV/WAV
-python src/preprocessing/get_data.py
-
-# Train SVM (update dataset paths in the script first)
-python "src/training/train copy.py"
-```
 ## Results and Limitations
 
 The SVM classifier achieved an overall accuracy of approximately **33%** on the test dataset.
