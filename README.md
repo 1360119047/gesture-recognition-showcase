@@ -2,10 +2,11 @@
 
 A wearable gesture-recognition showcase built on a **Teensy** wristband prototype. The system records synchronized **IMU** and **microphone** sensor data, uses **video recordings as ground truth** to label and segment gestures, and trains an **SVM classifier** on fused sensor features.
 
-> **Note:** This repository is a curated showcase and is **incomplete**. Raw recordings, full datasets, and some pipeline scripts live outside this repo. See [`directory_structure.txt`](directory_structure.txt) for the full project layout as it existed during development.
-
-![Prototype](docs/Prototype_showcase.png)
-
+ > **Note:** This repository is a curated showcase version of the original research project. Some raw recordings, intermediate files, and experimental scripts were removed to keep the repository focused. The original development structure is preserved in [`directory_structure.txt`](directory_structure.txt) 
+<p>
+  <img src="docs/Prototype.png" alt="Prototype" height="300"/>
+  <img src="docs/Prototype_showcase.png" alt="Prototype(wear)" height="300"/>
+</p>
 ## Goal
 
 Recognize hand gestures from multimodal sensor data collected on-device:
@@ -14,8 +15,9 @@ Recognize hand gestures from multimodal sensor data collected on-device:
 - **MIC** — 4-channel audio sampled at 44.1 kHz (channels 0 and 2 used for features)
 
 Six gesture classes: **ONE**, **FIST**, **EMOJI**, **GUN**, **HAND**, **BLADE**
-
-![6 Gestures](docs/6-Gestures.png)
+<p>
+  <img src="docs/6-Gestures.png" alt="6 Gestures" width="500"/>
+</p>
 
 ## Data Collection
 
@@ -55,8 +57,11 @@ Teensy (IMU + MIC)
        ▼
   Train SVM (scikit-learn) → svm_model.joblib
 ```
+Combined dataset
 
-![Combined dataset](docs/finial_4in1data.png)
+<p>
+  <img src="docs/finial_4in1data.png" alt="Combined dataset" width="500"/>
+</p>
 
 ## Tech Stack
 
@@ -64,9 +69,9 @@ Teensy (IMU + MIC)
 
 | Component | Role |
 |-----------|------|
-| [Teensy](docs/teensy.jpg) | On-device MCU — records and stores RAW sensor files |
-| IMU | 3-axis accelerometer, gyroscope, angle, magnetometer |
-| Microphone array | 4-channel audio capture |
+| <p><img src="docs/teensy.jpg" alt="Teensy" width="100"/></p> Teensy | On-device MCU — records and stores RAW sensor files |
+| <p><img src="docs/IMU.png" alt="IMU" width="100"/></p> IMU | 3-axis accelerometer, gyroscope, angle, magnetometer |
+| <p><img src="docs/MIC.png" alt="MIC" width="100"/></p> Microphone*4 | 4-channel audio capture |
 
 ### Python Libraries
 
@@ -137,10 +142,10 @@ The original end-to-end training script lived at:
 
 | | |
 |---|---|
-| Teensy download GUI | ![GUI](docs/GUI.png) |
-| IMU data | ![IMU](docs/IMU_data_showcase.png) |
-| MIC data | ![MIC](docs/MIC_data_showcase.png) |
-| Timestamp segmentation | ![Timestamp](docs/Timestamp.png) |
+| Teensy download GUI | <img src="docs/GUI.png" alt="GUI" width="400"/> |
+| IMU data | <img src="docs/IMU_data_showcase.png" alt="IMU data" width="400"/> |
+| MIC data | <img src="docs/MIC_data_showcase.png" alt="MIC data" width="400"/> |
+| Timestamp segmentation | <img src="docs/Timestamp.png" alt="Timestamp segmentation" width="400"/> |
 
 ## Getting Started
 
@@ -157,4 +162,22 @@ python src/preprocessing/get_data.py
 # Train SVM (update dataset paths in the script first)
 python "src/training/train copy.py"
 ```
+## Results and Limitations
+
+The SVM classifier achieved an overall accuracy of approximately **33%** on the test dataset.
+
+Several factors affected the performance:
+
+- Two microphone channels (MIC 1 and MIC 3) contained corrupted or low-quality data, reducing the reliability of audio-based features.
+- Wrist-mounted audio sensing was highly sensitive to signal quality, environmental noise, and sensor placement.
+- Some recordings contained unclear transitions between the default gesture and target gestures, introducing labeling uncertainty during data preprocessing.
+
+## Future Improvements
+
+Potential improvements for future versions of the wristband prototype include:
+
+- Improving sensor reliability and data collection procedures to obtain higher-quality training data.
+- Exploring better microphone placement and signal processing techniques for more robust audio feature extraction.
+- Investigating improved sensor fusion approaches, with greater emphasis on IMU-based motion information, since hand gestures are primarily motion-driven.
+- Expanding the dataset with more recordings and diverse users to improve model generalization.
 
