@@ -158,8 +158,3 @@ python src/preprocessing/get_data.py
 python "src/training/train copy.py"
 ```
 
-Paths inside scripts point to the original `xiaochun_data_4_11_22_2023/` data folder. Update them to match your local layout, or use `sample_data/` to explore the training format.
-
-## License
-
-Showcase / portfolio project — add a license if you plan to open-source it.
