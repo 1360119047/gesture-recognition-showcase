@@ -14,7 +14,8 @@ Recognize hand gestures from multimodal sensor data collected on-device:
 - **IMU** — acceleration, gyroscope, orientation angle, magnetometer (X/Y/Z)
 - **MIC** — 4-channel audio sampled at 44.1 kHz (channels 0 and 2 used for features)
 
-Six gesture classes: **ONE**, **FIST**, **EMOJI**, **GUN**, **HAND**, **BLADE**
+Six gesture classes:
+**DEFAULT, ONE, FIST, EMOJI, GUN and HAND BLADE**
 <p>
   <img src="docs/6-Gestures.png" alt="6 Gestures" width="500"/>
 </p>
@@ -23,7 +24,7 @@ Six gesture classes: **ONE**, **FIST**, **EMOJI**, **GUN**, **HAND**, **BLADE**
 
 | Item | Detail |
 |------|--------|
-| Recordings | 15 trials |
+| Recordings | 15 trials(5 gesture × 3 trial) |
 | Gestures per recording | 12 transition sets |
 | Ground truth | One video per recording, used to timestamp each gesture segment |
 | Raw output | 15 × 2 RAW files (IMU + MIC) per session |
@@ -108,10 +109,10 @@ gesture-recognition/
 │   │   ├── audio2small.py         # Cut audio segments from video timestamps
 │   │   ├── audio_csv_2_small_sav.py  # Cut audio CSV segments
 │   │   └── audio_csv_down_scale.py   # Downsample audio CSV (1/10 rows)
-│   ├── feature _extration/
+│   ├── feature_extraction/
 │   │   └── mfcc.py                # MFCC extraction on audio columns
 │   └── training/
-│       └── train copy.py          # SVM training script
+│       └── train.py          # SVM training script
 └── directory_structure.txt        # Full repo layout (reference)
 ```
 
